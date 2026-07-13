@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/lacchain/vc-repository/main/schemas-json/lacchain_academicid.schema.json",
+  "title": "LACChain AcademicID - data",
+  "description": "JSON Schema para validar el contenido (parametro data) de una credencial AcademicID de LACChain.",
+  "type": "object",
+  "required": [
+    "ucn",
+    "typeClass",
+    "personIdentifier",
+    "currentFirstName",
+    "currentLastName",
+    "dateOfBirth",
+    "gender"
+  ],
+  "properties": {
+    "@context": {
+      "description": "Contexto JSON-LD: objeto, arreglo o URL.",
+      "type": ["object", "array", "string"]
+    },
+    "@type": {
+      "type": ["string", "array"]
+    },
+    "ucn": { "type": "string", "minLength": 1 },
+    "typeClass": { "type": "string", "minLength": 1 },
+    "personIdentifier": { "type": "string", "minLength": 1 },
+    "currentFirstName": { "type": "string", "minLength": 1 },
+    "currentMiddleName": { "type": "string" },
+    "currentLastName": { "type": "string", "minLength": 1 },
+    "dateOfBirth": { "type": "string", "format": "date" },
+    "placeOfBirth": { "type": "string" },
+    "underAge": { "type": "boolean" },
+    "gender": { "type": "string", "minLength": 1 },
+    "guardian": {
+      "type": "object",
+      "required": ["@id"],
+      "properties": {
+        "@id": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    },
+    "photoUrl": { "type": "string", "format": "uri" },
+    "photoSignature": { "type": "string" }
+  },
+  "additionalProperties": false
+}
