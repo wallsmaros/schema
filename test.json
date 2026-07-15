@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HealthProfessionalRecord",
+  "type": "object",
+  "properties": {
+    "@context": {
+      "type": "string",
+      "const": "https://schema.org"
+    },
+    "@type": {
+      "type": "string",
+      "const": "MedicalBusiness"
+    },
+    "administeringCentre": {
+      "type": "string",
+      "minLength": 1
+    },
+    "healthProfessional": {
+      "type": "string",
+      "minLength": 1
+    },
+    "country": {
+      "type": "string",
+      "minLength": 2
+    }
+  },
+  "required": ["administeringCentre", "healthProfessional", "country"]
+}
